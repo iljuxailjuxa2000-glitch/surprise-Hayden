@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Для Хэйден 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: radial-gradient(circle, #ff9a9e, #fad0c4);
+    overflow: hidden;
+    text-align: center;
+    color: white;
+}
+
+h1, h2, p {
+    animation: fadeIn 2s ease;
+}
+
+.container {
+    margin-top: 80px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 15px;
+    border: none;
+    margin: 10px;
+    cursor: pointer;
+    background: white;
+    color: #ff4b5c;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* ⭐ падающие звезды */
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    from {transform: translateY(-10px);}
+    to {transform: translateY(100vh);}
+}
+
+/* 🎀 бантики */
+.bow {
+    position: absolute;
+    font-size: 20px;
+    animation: float 6s infinite ease-in-out;
+}
+
+@keyframes float {
+    0% {transform: translateY(0);}
+    50% {transform: translateY(-20px);}
+    100% {transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Хэйден 💖</h1>
+<p>У меня для тебя маленький сюрприз...</p>
+
+<button onclick="start()">Начать ✨</button>
+
+<div id="step1" class="hidden">
+    <h2>Ты готова к мини-приключению? 🌸</h2>
+    <button onclick="next1()">Да 💕</button>
+</div>
+
+<div id="step2" class="hidden">
+    <h2>Кто самый милый? 😏</h2>
+    <button onclick="next2()">Ты 💖</button>
+    <button id="noBtn">Не знаю 🤔</button>
+</div>
+
+<div id="step3" class="hidden">
+    <h2>Кто тебе нравится больше? 🐰🦜</h2>
+    <button onclick="next3()">Бима 🐰</button>
+    <button onclick="next3()">Рико 🦜</button>
+</div>
+
+<div id="step4" class="hidden">
+  
+    <p>"Ты особенная... и очень любимая 💖"</p>
+    <button onclick="final()">Дальше ✨</button>
+</div>
+
+<div id="final" class="hidden">
+    <h1>Хэйден 💖</h1>
+    <p>Ты делаешь мой мир лучше</p>
+    <p>И я очень рад, что ты есть 💕</p>
+    <h2>Woof❤️</h2>
+</div>
+
+</div>
+
+<!-- 🎵 музыка -->
+<audio id="music" autoplay loop>
+<source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+// старт
+function start() {
+    document.getElementById("step1").classList.remove("hidden");
+}
+
+// шаги
+function next1() {
+    document.getElementById("step2").classList.remove("hidden");
+}
+
+function next2() {
+    document.getElementById("step3").classList.remove("hidden");
+}
+
+function next3() {
+    document.getElementById("step4").classList.remove("hidden");
+}
+
+function final() {
+    document.getElementById("final").classList.remove("hidden");
+}
+
+// 😄 убегающая кнопка
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * window.innerWidth + "px";
+    noBtn.style.top = Math.random() * window.innerHeight + "px";
+});
+
+// ⭐ звезды
+setInterval(() => {
+    let star = document.createElement("div");
+    star.className = "star";
+    star.style.left = Math.random() * window.innerWidth + "px";
+    star.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(star);
+
+    setTimeout(() => star.remove(), 5000);
+}, 100);
+
+// 🎀 бантики
+setInterval(() => {
+    let bow = document.createElement("div");
+    bow.className = "bow";
+    bow.innerText = "🎀";
+    bow.style.left = Math.random() * window.innerWidth + "px";
+    bow.style.top = Math.random() * window.innerHeight + "px";
+    document.body.appendChild(bow);
+
+    setTimeout(() => bow.remove(), 6000);
+}, 1500);
+
+</script>
+
+</body>
+</html>
